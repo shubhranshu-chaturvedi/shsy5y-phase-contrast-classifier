@@ -139,8 +139,9 @@ It reached only 78% (RetAc) and 80% (RosAc) on average. In some days it failed b
 
 - 01_load_and_look.ipynb: downloads the data, reads the table, shrinks and tiles the photos
 - 02_tiles_baseline_cnn.ipynb: the three programs, the better setting, the crowding and matched-group checks, and the "not sure" check
+- requirements.txt: the library versions I used on the Colab CPU runtime
 
-The notebooks are for Google Colab. Run notebook 01 first, then notebook 02, and run the cells in order. Notebook 01 saves the tiles and the metadata table to a private Google Drive folder and notebook 02 reads them from there. Notebook 02 takes about 2 hours on a free CPU runtime, mostly because the small network is trained again for every test day. It needs Python with numpy, pandas, scikit-learn, scipy, matplotlib, torch, torchvision and tqdm (all available on Colab).
+The notebooks are for Google Colab. Run notebook 01 first, then notebook 02, and run the cells in order. Notebook 01 saves the tiles and the metadata table to a private Google Drive folder and notebook 02 reads them from there. Notebook 02 takes about 2 hours on a free CPU runtime, mostly because the small network is trained again for every test day. It needs Python with numpy, pandas, scikit-learn, scipy, matplotlib, torch, torchvision and tqdm (all available on Colab). The versions I used are in requirements.txt.
 
 ## Data credit
 
