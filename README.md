@@ -135,6 +135,15 @@ It reached only 75% (RetAc) and 79% (RosAc) on average. In some days it failed b
 - The pretrained network learned from everyday photos, not cells. I only use it to describe squares.
 - No test on a different dataset.
 
+## Before you start
+
+- You need a Google account and about 6 GB or more of free space on Google Drive. The photo download alone is about 5.8 GB.
+- Notebook 01 (download and tiling) takes a long time on a free Colab runtime. I did not time a full first run of it from scratch.
+- Notebook 02 takes about 2 hours.
+- Colab asks for permission to open your Drive. Only you can allow that.
+- Colab can disconnect when the browser tab sleeps. Keep the tab open and the computer awake until a notebook has finished.
+- The small network can give slightly different numbers on another run, so expect small differences from the tables above.
+
 ## Files
 
 - 01_load_and_look.ipynb: downloads the data, reads the table, shrinks and tiles the photos
