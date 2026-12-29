@@ -52,11 +52,11 @@ Each row is one test day (all photos of that day were unseen). Numbers are per p
 
 | Test day | Baseline AUC | Small network AUC | Small network bal. acc. | ResNet AUC | ResNet bal. acc. |
 |---|---|---|---|---|---|
-| 1.08 | 0.64 | 0.89 | 0.50 | 0.94 | 0.83 |
-| 25.07 | 0.77 | 0.77 | 0.67 | 0.86 | 0.80 |
-| 28.07 | 0.68 | 0.94 | 0.58 | 0.95 | 0.82 |
-| 4.08 | 0.77 | 0.95 | 0.54 | 0.91 | 0.87 |
-| mean | 0.71 | 0.89 | 0.57 | 0.92 | 0.83 |
+| 1.08 | 0.64 | 0.88 | 0.50 | 0.94 | 0.83 |
+| 25.07 | 0.77 | 0.79 | 0.67 | 0.86 | 0.80 |
+| 28.07 | 0.68 | 0.93 | 0.58 | 0.95 | 0.82 |
+| 4.08 | 0.77 | 0.95 | 0.55 | 0.91 | 0.87 |
+| mean | 0.71 | 0.89 | 0.58 | 0.92 | 0.83 |
 
 ### RosAc vs untreated
 
@@ -64,10 +64,10 @@ Each row is one test day (all photos of that day were unseen). Numbers are per p
 |---|---|---|---|---|---|
 | 1.08 | 0.43 | 0.86 | 0.55 | 0.90 | 0.75 |
 | 25.07 | 0.78 | 0.84 | 0.71 | 1.00 | 0.83 |
-| 28.07 | 0.46 | 0.94 | 0.91 | 0.95 | 0.81 |
+| 28.07 | 0.46 | 0.94 | 0.87 | 0.95 | 0.81 |
 | 29.07 | 0.26 | 0.83 | 0.50 | 0.82 | 0.68 |
-| 4.08 | 0.50 | 0.73 | 0.63 | 0.67 | 0.63 |
-| mean | 0.48 | 0.84 | 0.66 | 0.87 | 0.74 |
+| 4.08 | 0.50 | 0.73 | 0.62 | 0.67 | 0.63 |
+| mean | 0.48 | 0.84 | 0.65 | 0.87 | 0.74 |
 
 What I see:
 
@@ -100,7 +100,7 @@ RosAc vs untreated
 | 4.08 | 0.66 | 0.63 |
 | mean | 0.87 | 0.80 |
 
-Compared with the plain pretrained network, the ranking (AUC) is almost the same. The yes/no answers improve (RetAc 0.83 to 0.86, RosAc 0.74 to 0.80). This is a small gain and may be within the noise of only 4 to 5 test days. Averaging it with the small network adds almost nothing (mean AUC 0.93 and 0.88).
+Compared with the plain pretrained network, the ranking (AUC) is almost the same. The yes/no answers improve (RetAc 0.83 to 0.86, RosAc 0.74 to 0.80). This is a small gain and may be within the noise of only 4 to 5 test days. Averaging it with the small network adds almost nothing (mean AUC 0.94 and 0.88).
 
 ## Is it just crowding, or the serum / PMA setting?
 
@@ -124,7 +124,7 @@ The group that made the dataset also reports (Yordanov, Hristova and Tzankova, P
 
 Conformal prediction is a way for a program to say "I am not sure" instead of forcing an answer. I tried it on the small network scores, with a goal of being right 90% of the time on the answers it gives.
 
-It reached only 78% (RetAc) and 80% (RosAc) on average. In some days it failed badly: RetAc on 28.07 reached 46% and RosAc on 29.07 only 30%, where the program was confidently wrong. The method needs old and new photos to look alike, and photos from different days do not. So the "not sure" flag cannot be trusted from one day to another in this data. I did not run it on the pretrained network scores.
+It reached only 75% (RetAc) and 79% (RosAc) on average. In some days it failed badly: RetAc on 28.07 reached 44% and RosAc on 29.07 only 30%, where the program was confidently wrong. The method needs old and new photos to look alike, and photos from different days do not. So the "not sure" flag cannot be trusted from one day to another in this data. I did not run it on the pretrained network scores.
 
 ## Limits
 
